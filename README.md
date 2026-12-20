@@ -49,7 +49,6 @@ flowchart LR
 | Breakbeam IR Sensors | Doorway entry/exit detection | RM 10.00 |
 | BH1750 (I2C) | Ambient light (lux) sensing | RM 4.50 |
 | 4-Channel Relay Module | Switching Light, Fan, and AC loads | RM 6.60 |
-| LD2410S mmWave Radar *(v1 prototype)* | Stationary micro-movement presence testing | RM 18.00 |
 
 ---
 
