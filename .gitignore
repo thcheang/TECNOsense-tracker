@@ -1,0 +1,23 @@
+# Secrets & local configuration
+.env
+firebase_credentials.json
+azure-function/local.settings.json
+local.settings.json
+
+# Python environments & caches
+venv/
+.venv/
+.python_packages/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Generated datasets & temporary outputs
+*.csv
+outputs/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

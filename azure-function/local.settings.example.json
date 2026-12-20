@@ -1,0 +1,9 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "IotHubConnectionString": "Endpoint=sb://your-eventhub-compatible-endpoint/;SharedAccessKeyName=service;SharedAccessKey=your-key;EntityPath=your-iothub",
+    "CosmosDBConnectionString": "AccountEndpoint=https://your-cosmos-account.documents.azure.com:443/;AccountKey=your-cosmos-key;"
+  }
+}

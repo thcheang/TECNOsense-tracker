@@ -1,0 +1,22 @@
+{
+  "bindings": [
+    {
+      "type": "eventHubTrigger",
+      "name": "event",
+      "direction": "in",
+      "eventHubName": "tecnosense-hub",
+      "connection": "IotHubConnectionString",
+      "consumerGroup": "functionapp"
+    },
+    {
+      "type": "cosmosDB",
+      "name": "outputDocument",
+      "direction": "out",
+      "databaseName": "iot_database",
+      "containerName": "sensor_data",
+      "createIfNotExists": true,
+      "connection": "CosmosDBConnectionString",
+      "partitionKey": "/deviceId"
+    }
+  ]
+}

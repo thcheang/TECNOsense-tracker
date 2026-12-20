@@ -1,13 +1,14 @@
-# Azure
+# Azure Cloud & IoT
 azure-cosmos==4.7.0
-python-dotenv==1.0.1 
 azure-iot-hub
+azure-iot-device
+python-dotenv==1.0.1
+msrestazure
 
-# Dashboard & Data Analysis
+# Dashboard, Simulation & Data Analysis
 streamlit==1.35.0
 pandas==2.2.2
 scikit-learn==1.5.0
 plotly==5.22.0
 numpy==1.26.4
-
-msrestazure
+requests
