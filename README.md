@@ -2,7 +2,7 @@
 
 > **Finalist — Codenection Hackathon (Hardware Track)** | Built by Team TECNOLOGIA (Universiti Malaya)
 
-**TECNOsense** is a privacy-first, low-cost (~RM56/node) IoT room-occupancy and environmental automation system designed to reduce campus lighting and HVAC energy waste **without cameras**.
+**TECNOsense** is a privacy-first, low-cost IoT room-occupancy and environmental automation system designed to reduce campus lighting and HVAC energy waste **without cameras**.
 
 An **ESP32** monitors doorway crossings and ambient light to automate lighting, fans, and air conditioning locally, while streaming real-time telemetry to **Microsoft Azure** (`IoT Hub → Azure Functions → Cosmos DB`) and supporting remote manual overrides from a **Streamlit** dashboard via **Azure IoT Hub Direct Methods**.
 
@@ -40,16 +40,13 @@ flowchart LR
 
 ## Hardware Overview
 
-![TECNOsense Hardware Schematic](docs/schematic_TECNOsense.png)
-*Initial prototype wiring schematic (ESP32, BH1750 light sensor, 4-channel relay module, and doorway IR; the final firmware in `firmware/esp32_azure_ml/` uses dual breakbeam IR sensors for bidirectional doorway counting).*
-
 | Component | Role | Approx. Cost |
 | :--- | :--- | :--- |
 | ESP32 Dev Board | MCU, Wi-Fi/MQTTS, local automation & TFLite Micro | RM 17.00 |
-| Breakbeam IR Sensors | Doorway entry/exit detection | RM 10.00 |
+| Dual Breakbeam IR Sensors | Bidirectional doorway entry/exit detection | RM 10.00 |
 | BH1750 (I2C) | Ambient light (lux) sensing | RM 4.50 |
 | 4-Channel Relay Module | Switching Light, Fan, and AC loads | RM 6.60 |
-| LD2410S mmWave Radar *(v1 prototype)* | Stationary micro-movement presence testing | RM 18.00 |
+| **Total** | | **~RM 38.10** |
 
 ---
 
@@ -78,7 +75,7 @@ flowchart LR
 │   ├── train_lstm_baseline.py     # Earlier LSTM baseline script
 │   ├── tflite_to_header.py        # Converts .tflite flatbuffers into C header arrays
 │   └── models/                    # Float32 (7.4 KB) and INT8 (6.3 KB) CNN TFLite models & headers
-├── docs/                          # Hardware schematic, presentation slides, radar coverage notebook
+├── docs/                          # Archived v1 presentation slides, initial schematic, and simulation notebook
 ├── .env.example                   # Environment variable template (never commit .env)
 └── requirements.txt               # Python dependencies for dashboard & simulator
 ```
@@ -123,6 +120,6 @@ Open `firmware/esp32_azure_ml/pureaz.ino` in Arduino IDE, update `WIFI_SSID`, `W
 ---
 
 ## Project Evolution
-1. **v1 (Firebase Prototype):** Early proposal & prototype using Firebase + mmWave radar coverage simulations (`docs/radar_coverage_sim.ipynb`, `firmware/legacy/esp32_firebase.ino`, `dashboard/legacy/firebase_dashboard.py`).
+1. **v1 (Firebase Prototype):** Early proposal & prototype using Firebase Realtime Database / Firestore (`firmware/legacy/esp32_firebase.ino`, `dashboard/legacy/firebase_dashboard.py`, archived slides/docs in `docs/`).
 2. **v2 (Local LAN HTTP):** Direct ESP32 REST API with LAN IP auto-discovery (`firmware/legacy/esp32_local_http.ino`, `dashboard/legacy/local_http_dashboard.py`).
 3. **v3 (Final — Azure Hybrid + Edge TinyML):** Serverless Azure IoT Hub → Azure Functions → Cosmos DB pipeline with C2D Direct Methods (`dashboard/azurec2d.py`, `azure-function/`), PC simulator (`simulator/simulate_esp32.py`), and dual-IR + TFLite Micro 1D-CNN firmware (`firmware/esp32_azure_ml/`).
